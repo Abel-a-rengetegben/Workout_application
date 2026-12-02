@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: workout-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - workout-db-data:/var/lib/postgresql/data
+
+volumes:
+  workout-db-data:

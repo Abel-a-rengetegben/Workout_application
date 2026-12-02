@@ -1,0 +1,19 @@
+gitignore# Környezeti változók / titkok
+.env
+
+# Java / Spring Boot (Maven)
+backend/target/
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE-k
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
