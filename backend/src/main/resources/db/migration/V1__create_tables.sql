@@ -1,0 +1,40 @@
+CREATE TABLE users (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    height NUMERIC(5,2),
+    created_at TIMESTAMP NOT NULL DEFAULT now()
+);
+
+CREATE TABLE exercise (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    created_by_user_id BIGINT REFERENCES users(id) ON DELETE CASCADE,
+    name VARCHAR(50) NOT NULL,
+    muscle_group VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE workout (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    workout_date DATE NOT NULL,
+    type VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE workout_set (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    workout_id BIGINT NOT NULL REFERENCES workout(id) ON DELETE CASCADE,
+    exercise_id BIGINT NOT NULL REFERENCES exercise(id),
+    exercise_order INTEGER NOT NULL,
+    set_number INTEGER NOT NULL,
+    repetitions INTEGER NOT NULL,
+    weight NUMERIC(5,2)
+);
+
+CREATE TABLE body_weight_log (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    weight NUMERIC(5,2) NOT NULL,
+    measured_on DATE NOT NULL DEFAULT CURRENT_DATE,
+    UNIQUE (user_id, measured_on)
+);
